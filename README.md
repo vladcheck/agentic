@@ -10,4 +10,5 @@
 | git-sequential                    | git            |        No        | Any            |
 | opsx-spec-validate                | openspec       |        No        | Any            |
 | paretto-principle                 | learning       |        No        | Any            |
+| professor-pitch-section           | learning       |        No        | Any            |
 | solid                             | system design  |        No        | Any            |
