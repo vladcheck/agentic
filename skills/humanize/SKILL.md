@@ -60,7 +60,7 @@ Ten classes. A passage is meta when it is undecodable without context the reader
 7. **Checkpoint phrasing** — inside DoD / acceptance sections the gates stay: each states a behavior of the system, not a status of the work. Residue inside them ("смержена", "покрыта тестами") is class 5.
 8. **Production-shaped organization** — sections or step lists arranged by the order of making or the session's chronology instead of the reader's questions or runtime order. Rebuild this shape; question-shaped headings are the reader's map (step 3).
 9. **Self-narration** — the text talking about itself or its making: "this section describes...", "Here is the rewritten version", "I analyzed the options and chose...". Cut it; let the content speak.
-10. **Unglossed jargon** — internal codenames and library jargon used bare (registry names, UMD, @JsExport). Give a one-phrase gloss or generalize.
+10. **Unglossed jargon** — a term the named reader may not decode: acronyms, anglicisms, domain slang, internal codenames, library and tool names. Test each term against the reader: they will meet it again in their own tools or next steps (a metric, a command, a flag, a state name) → keep it, glossed inline at first mention in the whole text, later mentions bare; it only obscures → replace it with the common-knowledge wording at least as precise, keeping the bare term in parentheses when the name must stay findable; too many such terms to gloss inline → one short gloss list after the text. A gloss adds no claim: it restates only what the text itself supports — a term you cannot decode with certainty falls back to the claim it carries, never a guessed expansion.
 
 ## Example
 
@@ -69,3 +69,5 @@ Ten classes. A passage is meta when it is undecodable without context the reader
 | "База уже готова (MR !13, ветка feature/..., коммит 4da5870)" | 3, 4 | delete — the design description that follows stands alone |
 | "docs/changesets-lifecycle.md (116 строк, УТВЕРЖДЁН)" | 4, 5 | "пошаговое описание релизного процесса" |
 | "DoD: Merge пустого changeset-MR в dev публикует vitrina-kmp и @x5m/vitrina-react одной версией..." | 7 | stays in the DoD section — it states a behavior, not a status |
+| "RSS на плато — 520 МБ, реально занято ~200 МБ" | 10 | "Память процесса (RSS) на плато — 520 МБ, из них занято ~200 МБ" |
+| "Шторм ошибок транзиентен" | 10 | "Всплеск ошибок временный" |
