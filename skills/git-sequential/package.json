@@ -1,0 +1,6 @@
+{
+  "name": "@vladcheck/skill-git-sequential",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Use when a pile of uncommitted changes (or one big commit/diff) should become a clean sequence of logical commits."
+}

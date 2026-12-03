@@ -1,0 +1,6 @@
+{
+  "name": "@vladcheck/skill-gitlab-eas-tickets-publish",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Use when publishing an approved EAS spec and dependency-ordered tickets to GitLab, optionally with an MR. Not for standalone specs or tickets."
+}

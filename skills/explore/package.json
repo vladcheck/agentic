@@ -1,0 +1,6 @@
+{
+  "name": "@vladcheck/skill-explore",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Use when you need oriented in an unfamiliar codebase or directory: survey the layout, then fan out scout agents to map what matters."
+}

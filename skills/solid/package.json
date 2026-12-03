@@ -1,0 +1,6 @@
+{
+  "name": "@vladcheck/skill-solid",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Use when you need to check if a class or family of classes follows S.O.L.I.D. principles"
+}

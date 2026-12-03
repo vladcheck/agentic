@@ -1,0 +1,6 @@
+{
+  "name": "@vladcheck/skill-define",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Use when you need to provide a rigorous, technical definition, or when user asks explicitly asks you to give a definition of a term."
+}

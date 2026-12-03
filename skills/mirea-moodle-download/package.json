@@ -1,0 +1,6 @@
+{
+  "name": "@vladcheck/skill-mirea-moodle-download",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Use for Moodle pluginfile.php downloads using MoodleSession, including resume/PDF checks. Not for public files, credentials, or administration."
+}

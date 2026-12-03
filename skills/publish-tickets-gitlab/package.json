@@ -1,0 +1,6 @@
+{
+  "name": "@vladcheck/skill-publish-tickets-gitlab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Use when publishing an approved breakdown as dependent GitLab issues in an existing milestone. Not for unapproved drafts or non-GitLab trackers."
+}

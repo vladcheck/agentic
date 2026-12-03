@@ -1,0 +1,6 @@
+{
+  "name": "@vladcheck/skill-gitlab-mr-roundtrip",
+  "version": "0.1.0",
+  "private": true,
+  "description": "GitLab MR comment round-trip: fetch threads, judge vs code, fix in atomic commits, push, reply+resolve, watch CI. Use on MR review feedback."
+}

@@ -1,0 +1,6 @@
+{
+  "name": "@vladcheck/skill-obsidian-add-links-to-note",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Adds wikilinks to Obsidian note body text with Russian inflection. Use when asked to link terms in a note."
+}

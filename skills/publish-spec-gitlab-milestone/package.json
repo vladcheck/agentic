@@ -1,0 +1,6 @@
+{
+  "name": "@vladcheck/skill-publish-spec-gitlab-milestone",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Use when publishing an approved spec as a GitLab milestone with a ready-for-agent anchor issue. Not for ticket breakdowns or milestone admin."
+}

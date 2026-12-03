@@ -1,0 +1,15 @@
+{
+  "name": "agentic",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "changeset": "changeset",
+    "version": "changeset version",
+    "lint": "python3 lint.py"
+  },
+  "devDependencies": {
+    "@changesets/changelog-github": "^0.7",
+    "@changesets/cli": "^2"
+  },
+  "packageManager": "pnpm@12.23.0"
+}

@@ -1,0 +1,6 @@
+{
+  "name": "@vladcheck/skill-analyze-session-pingpong-logs",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Use when analyzing omp/OpenCode session data for ping-pong, micromanagement, pauses, and cost patterns. Not for live debugging or history edits."
+}

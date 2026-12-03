@@ -1,0 +1,6 @@
+{
+  "name": "@vladcheck/skill-find-alternatives",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Use this skill when the user asks to find an alternative to a tool or an equivalent tool but with some key difference provided by user."
+}

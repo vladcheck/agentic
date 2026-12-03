@@ -1,0 +1,6 @@
+{
+  "name": "@vladcheck/skill-opsx-spec-validate",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Use when you need to validate if your openspec artifacts violate any specs defined by openspec."
+}

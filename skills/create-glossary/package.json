@@ -1,0 +1,6 @@
+{
+  "name": "@vladcheck/skill-create-glossary",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Use this skill when you want to create a glossary of files in current working directory"
+}

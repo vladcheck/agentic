@@ -1,0 +1,6 @@
+{
+  "name": "@vladcheck/skill-mattpocock-skills-research",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Use when evaluating upstream agent skills for adoption with unclear maturity, maintenance, or issues. Not for authoring, fixes, or repo reviews."
+}

@@ -1,0 +1,6 @@
+{
+  "name": "@vladcheck/skill-humanize",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Use when asked to humanize text or make it readable for humans: strip meta information, relax factual precision, drop agent-speak."
+}

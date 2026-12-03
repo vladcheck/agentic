@@ -1,0 +1,6 @@
+{
+  "name": "@vladcheck/skill-update-skills-via-skills-sh",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Use when installing or updating agent skills with skills.sh, avoiding repo-local .agents installs, or enabling OMP discovery. Not for skill authoring."
+}

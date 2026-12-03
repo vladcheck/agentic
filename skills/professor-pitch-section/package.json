@@ -1,0 +1,6 @@
+{
+  "name": "@vladcheck/skill-professor-pitch-section",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Use when a student needs a short spoken pitch (\"\u0427\u0442\u043e \u0440\u0430\u0441\u0441\u043a\u0430\u0437\u0430\u0442\u044c \u043f\u0440\u0435\u043f\u043e\u0434\u0443?\") appended to a work summary for showing the work to a professor"
+}

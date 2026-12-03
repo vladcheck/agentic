@@ -1,5 +1,6 @@
 **/evals/
 reports/
+node_modules/
 .DS_Store
 
 .vscode

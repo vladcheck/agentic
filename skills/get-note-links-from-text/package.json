@@ -1,0 +1,6 @@
+{
+  "name": "@vladcheck/skill-get-note-links-from-text",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Use when user asks you to get extract terms from text and turn them into Obsidian links."
+}

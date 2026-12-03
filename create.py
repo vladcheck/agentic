@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import json
 import sys
 from pathlib import Path
 
@@ -9,7 +10,7 @@ def main() -> None:
         sys.exit(1)
 
     name = sys.argv[1]
-    skill_dir = Path(name)
+    skill_dir = Path("skills") / name
     skill_dir.mkdir(parents=True, exist_ok=True)
     skill_file = skill_dir / "SKILL.md"
 
@@ -28,6 +29,21 @@ metadata:
 ---
 
 """,
+        encoding="utf-8",
+    )
+
+    package_file = skill_dir / "package.json"
+    package_file.write_text(
+        json.dumps(
+            {
+                "name": f"@vladcheck/skill-{name}",
+                "version": "0.1.0",
+                "private": True,
+                "description": "something. Use when something.",
+            },
+            indent=2,
+        )
+        + "\n",
         encoding="utf-8",
     )
     print(f"Created new skill: {skill_file}")
