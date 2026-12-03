@@ -41,17 +41,21 @@ def main() -> None:
     failed = False
 
     if not re.search(r"^name:", fm, re.MULTILINE):
-        error("Missing required field: name")
+        error("Missing required field: name — add a `name:` line to the frontmatter, "
+              "e.g. `name: git-sequential` (kebab-case, must match the directory name)")
         failed = True
     if not re.search(r"^description:", fm, re.MULTILINE):
-        error("Missing required field: description")
+        error("Missing required field: description — add a one-line `description:` to the "
+              "frontmatter (1-150 chars) starting with what it does, then 'Use when ...' "
+              "trigger conditions")
         failed = True
     if not failed and not quiet:
         say("✓ Required fields present")
 
     name = field(fm, "name")
     if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", name):
-        error(f"Invalid name format: '{name}'")
+        error(f"Invalid name format: '{name}' — must be kebab-case: lowercase letters and "
+              f"digits separated by single hyphens, e.g. `git-sequential` or `deepseek-reasoning-tier-clarifier`")
         failed = True
     elif not quiet:
         say(f"✓ Name valid: {name}")
@@ -59,10 +63,12 @@ def main() -> None:
     desc = field(fm, "description")
     length = len(desc)
     if not desc:
-        error("Description is empty")
+        error("Description is empty — describe what the skill does and when to use it, "
+              "e.g. `Split uncommitted changes into logical commits. Use when cleaning up a dirty worktree.` (1-150 chars)")
         failed = True
     elif not 1 <= length <= 150:
-        error(f"Description length invalid: {length} chars (must be 1-150)")
+        error(f"Description length invalid: {length} chars (must be 1-150) — "
+              "keep one line: what it does + 'Use when ...' triggers")
         failed = True
     elif not quiet:
         say(f"✓ Description valid: {length} chars")
