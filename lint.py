@@ -15,65 +15,80 @@ def field(fm: str, key: str) -> str:
 
 
 def main() -> None:
-    skill_file = Path(sys.argv[1] if len(sys.argv) > 1 else "SKILL.md")
-    print("------")
-    print(f"Linting: {skill_file}")
-    print("------")
+    args = sys.argv[1:]
+    quiet = "-q" in args or "--quiet" in args
+    args = [a for a in args if a not in ("-q", "--quiet")]
+    skill_file = Path(args[0] if args else "SKILL.md")
+
+    def say(msg: str) -> None:
+        print(msg)
+
+    def error(msg: str) -> None:
+        # Quiet mode logs errors only, with the file path for looped runs.
+        print(f"✗ {skill_file}: {msg}" if quiet else f"✗ {msg}")
+
+    if not quiet:
+        say("------")
+        say(f"Linting: {skill_file}")
+        say("------")
 
     if not skill_file.is_file():
-        print(f"✗ {skill_file} is not a file." if skill_file.is_dir()
-              else f"✗ {skill_file} does not exist.")
+        error(f"{skill_file} is not a file." if skill_file.is_dir()
+              else f"{skill_file} does not exist.")
         sys.exit(1)
 
     fm = extract_frontmatter(skill_file.read_text(encoding="utf-8"))
     failed = False
 
     if not re.search(r"^name:", fm, re.MULTILINE):
-        print("✗ Missing required field: name")
+        error("Missing required field: name")
         failed = True
     if not re.search(r"^description:", fm, re.MULTILINE):
-        print("✗ Missing required field: description")
+        error("Missing required field: description")
         failed = True
-    if not failed:
-        print("✓ Required fields present")
+    if not failed and not quiet:
+        say("✓ Required fields present")
 
     name = field(fm, "name")
     if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", name):
-        print(f"✗ Invalid name format: '{name}'")
+        error(f"Invalid name format: '{name}'")
         failed = True
-    else:
-        print(f"✓ Name valid: {name}")
+    elif not quiet:
+        say(f"✓ Name valid: {name}")
 
     desc = field(fm, "description")
     length = len(desc)
     if not desc:
-        print("✗ Description is empty")
+        error("Description is empty")
         failed = True
     elif not 1 <= length <= 150:
-        print(f"✗ Description length invalid: {length} chars (must be 1-150)")
+        error(f"Description length invalid: {length} chars (must be 1-150)")
         failed = True
-    else:
-        print(f"✓ Description valid: {length} chars")
+    elif not quiet:
+        say(f"✓ Description valid: {length} chars")
 
     if failed:
-        print("------")
-        print("✗ Required checks failed")
+        if not quiet:
+            say("------")
+            say("✗ Required checks failed")
         sys.exit(1)
 
     # Optional checks
     optional_failed = False
     directory = skill_file.parent.name
     if name != directory:
-        print(f"⚠ Warning: skill name '{name}' does not match directory '{directory}'")
+        if not quiet:
+            say(f"⚠ Warning: skill name '{name}' does not match directory '{directory}'")
         optional_failed = True
-    else:
-        print("✓ Name matches directory")
+    elif not quiet:
+        say("✓ Name matches directory")
 
-    print("------")
-    if optional_failed:
-        print("⚠ Some optional checks failed")
-    else:
-        print("✓ All checks passed")
+    if not quiet:
+        say("------")
+        if optional_failed:
+            say("⚠ Some optional checks failed")
+        else:
+            say("✓ All checks passed")
 
 
 if __name__ == "__main__":
