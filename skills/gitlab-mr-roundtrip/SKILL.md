@@ -12,14 +12,14 @@ metadata:
 
 # GitLab MR comment round-trip
 
-The whole loop behind "see comments on MR X, evaluate, fix, make atomic commits, push, resolve": fetch every thread → judge each against code → fix atomically → push → reply + resolve → CI green. One pass, nothing left open except threads the owner forbade touching.
+The whole loop behind "see comments on MR X, evaluate, fix, make atomic commits, push, resolve": fetch every thread → judge each against code → fix atomically → push → reply + resolve → CI green. One pass, nothing left open except threads the owner forbade touching. Settled is paid in code: a `fix` verdict lands as a commit on the branch, and the reply reports that commit — the reply narrates the fix, the fix is the diff.
 
 ## Hard rules
 
 - **Merge only on explicit ask.** Without human approval the MR is not ready; approval by a person or automerge set by the owner is the only green light.
 - **Your MRs only.** On an MR owned by someone else, nothing changes: no fixes pushed, no replies, no resolves — track it as a dependency and report.
 - **Push with hooks or not at all.** `--no-verify` stays out; a failing hook is the next reviewer. Three failed push attempts → report exact hook output and stop.
-- **A thread is *settled* only when your reply note and `resolved=true` are both visible in a re-fetched discussions response.** A plan, a chat message, or "will do" settles nothing.
+- **A thread is *settled* only when the fix commit is on the branch, your reply note cites its SHA, and `resolved=true` is visible in a re-fetched discussions response.** A plan, a chat message, or "will do" settles nothing.
 - **Tokens stay invisible.** Never `--show-token`, never cat a token file, never paste credentials into notes, replies, or logs.
 
 ## Procedure
@@ -52,7 +52,7 @@ The whole loop behind "see comments on MR X, evaluate, fix, make atomic commits,
    - ✅ Notice remote head changed, rebase the fix onto `d30c699d`-equivalent, continue.
 
 4. **Judge each comment against code.** Open the file at the comment's position and reproduce the claim. Reviewer repros against real behavior are usually right; check claims about upstream APIs against real API shapes and repo docs/specs, **not** fixtures or a worker's summary. Your own past verdicts and subagent assurances get the same treatment: re-verify with a fresh command before repeating.
-   Verdict per thread: **fix** (point is real) / **explain** (already handled or claim is wrong — evidence required) / **question** (answer from code). Done when every thread has a verdict and the evidence line that earned it.
+   Verdict per thread: **fix** (point is real — the change gets written and pushed in this pass) / **explain** (already handled or claim is wrong — evidence required) / **question** (answer from code). Done when every thread has a verdict and the evidence line that earned it.
    - ❌ "Well, this is all planned" — three concrete bot points about duplication, missing `extends`, wrong variable, dismissed with one sentence, zero code read.
    - ✅ "Fair challenge — re-verify rather than rely on the earlier worker's claim": `git grep` on `main` for the deleted configs, zero references, file last-touched dates attached.
 
@@ -60,7 +60,7 @@ The whole loop behind "see comments on MR X, evaluate, fix, make atomic commits,
    ```bash
    git show --stat HEAD
    ```
-   Message follows the repo convention, ticket key first, Russian fine: `TEXCOB-1040: fix(ci): ...`. After **all** fixes, run the repo's full check suite once (order-dependent fixture breakage shows up only there) — not just the touched test.
+   Message follows the repo convention, ticket key first, Russian fine: `TEXCOB-1040: fix(ci): ...`. After **all** fixes, run the repo's full check suite once (order-dependent fixture breakage shows up only there) — not just the touched test. Done when every `fix` verdict from step 4 maps to its own commit on the branch and the suite passes.
    - ❌ `git commit -a` — six review fixes plus half the scratch files in one blob; the reviewer can't map any comment to any diff.
    - ✅ Six commits, each named after the thread it closes; reply cites its SHA.
 
@@ -75,9 +75,11 @@ The whole loop behind "see comments on MR X, evaluate, fix, make atomic commits,
    glab api -X PUT --hostname scm.x5.ru \
      "projects/<path>/merge_requests/<iid>/discussions/<discussion_id>" -f resolved=true
    ```
-   Reply in the reviewer's language, cite the fix SHA and the test that locks it, keep technical tokens verbatim, drop internal codenames. On a **merged** MR the threaded-reply endpoint 404s — post an MR-level note instead and say what it covers. Never blindly repeat a POST you already saw succeed. Done = re-run step 2 and confirm your `note_id` and `resolved=true` on every targeted thread, everything else unchanged.
+   Reply in the reviewer's language, cite the fix SHA and the test that locks it, keep technical tokens verbatim, drop internal codenames. On a **merged** MR the threaded-reply endpoint 404s — post an MR-level note instead and say what it covers. Never blindly repeat a POST you already saw succeed. Done = re-run step 2 and confirm your `note_id` and `resolved=true` on every targeted thread, each reply's SHA sitting on the pushed branch, everything else unchanged.
    - ❌ Reporting "all comments addressed" while five threads still show `resolved=false` and the merge gate sits on `blocking_discussions_resolved`.
    - ✅ Five replies with `reply_note_id`s, five PUTs, re-fetch shows the table closed.
+   - ❌ Replying "agreed, refactoring this in a follow-up" and flipping `resolved=true` with no commit on the branch — the reviewer's point rides into main unfixed.
+   - ✅ Commit pushed first; reply cites its SHA and the test that locks it; `resolved=true` goes out only after both show in the re-fetch.
 
 8. **Watch CI to a terminal state.** Poll the head pipeline on the fix SHA:
    ```bash
@@ -106,8 +108,8 @@ Consult on the first error; each signature has one cause and one action.
 Parallel fixers are fine; uncoordinated closers are not.
 
 - **One thread-owner per MR.** The implementer of the code answers comments about it. Two agents replying to one thread produces two half-answers.
-- Give the dispatch contract: *every assigned thread ends settled (reply+resolve) or with an explain-verdict backed by code evidence*, in the reviewer's language, citing SHAs. Non-blocking bot threads are in scope.
-- Demand a structured receipt so step 7's Done check is mechanical: per thread `{verdict, commit, discussion_id, reply_note_id, resolved}` + `{push_attempts, hook_output, head_sha}`.
+- Give the dispatch contract: *every assigned thread ends settled (fix verdicts land their own commit cited in the reply; explain verdicts carry code evidence)*, in the reviewer's language, citing SHAs. Non-blocking bot threads are in scope.
+- Demand a structured receipt so step 7's Done check is mechanical: per thread `{verdict, commit, discussion_id, reply_note_id, resolved}` — `commit` mandatory whenever `verdict=fix` — plus `{push_attempts, hook_output, head_sha}`.
 - Fixers working in side branches land via cherry-pick onto the MR branch after the full suite runs — never "join them later" by hand.
 - ❌ "Dispatch agents to handle comments" with no closing criterion → agent reports "all planned", zero replies, user finds it two hours later.
 - ✅ Agent that under-delivered gets reopened with: explain the verdict to me, or fix, commit atomically, reply, resolve. Receipt verified against a re-fetch.
