@@ -4,3 +4,5 @@ pre-commit:
       run: for f in {staged_files}; do python3 ./lint.py "$f" || exit 1; done
       glob:
         - "**/SKILL.md"
+    - name: check-changesets
+      run: python3 ./check_changesets.py
