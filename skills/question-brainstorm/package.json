@@ -1,6 +1,6 @@
 {
   "name": "@vladcheck/skill-question-brainstorm",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Use when asked to stress-test a doc or design: grillers brainstorm a maximal pile of refining questions and edge cases; user's answers become edits."
 }
